@@ -716,7 +716,7 @@
             </div>
 
             <!-- Quick Action & Emotion/Memory Test Suggestions -->
-            <div id="quick-suggestions-bar" class="relative z-20 px-3 sm:px-6 pt-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <div id="quick-suggestions-bar" class="hidden relative z-20 px-3 sm:px-6 pt-2 items-center gap-2 overflow-x-auto no-scrollbar">
                 <!-- Dynamically adapted to active character -->
             </div>
 
@@ -6380,6 +6380,11 @@
             return recentHighlights;
         }
 
+        function replaceVnWord(text, word, replacement) {
+            const re = new RegExp(`(^|[^\\p{L}0-9_])${word}(?=$|[^\\p{L}0-9_])`, 'gu');
+            return text.replace(re, `$1${replacement}`);
+        }
+
         function applyPronounsToReply(replyText, pronounsStr) {
             if (!pronounsStr) return replyText;
             const parts = pronounsStr.split(/[-–]/).map(s => s.trim().toLowerCase()).filter(Boolean);
@@ -6390,19 +6395,19 @@
 
             let out = replyText;
             if (selfP !== 'tớ') {
-                out = out.replace(/\btớ\b/g, selfP).replace(/\bTớ\b/g, capSelf);
+                out = replaceVnWord(replaceVnWord(out, 'tớ', selfP), 'Tớ', capSelf);
             }
             if (selfP !== 'tôi' && selfP !== 'mình') {
-                out = out.replace(/\btôi\b/g, selfP).replace(/\bTôi\b/g, capSelf);
+                out = replaceVnWord(replaceVnWord(out, 'tôi', selfP), 'Tôi', capSelf);
             }
             if (selfP !== 'tao' && /^(em|anh|chị|tớ|mình|tôi)$/.test(selfP)) {
-                out = out.replace(/\btao\b/g, selfP).replace(/\bTao\b/g, capSelf);
+                out = replaceVnWord(replaceVnWord(out, 'tao', selfP), 'Tao', capSelf);
             }
             if (userP !== 'cậu') {
-                out = out.replace(/\bcậu\b/g, userP).replace(/\bCậu\b/g, capUser);
+                out = replaceVnWord(replaceVnWord(out, 'cậu', userP), 'Cậu', capUser);
             }
             if (userP !== 'mày' && /^(em|anh|chị|cậu|bạn)$/.test(userP)) {
-                out = out.replace(/\bmày\b/g, userP).replace(/\bMày\b/g, capUser);
+                out = replaceVnWord(replaceVnWord(out, 'mày', userP), 'Mày', capUser);
             }
             return out;
         }
@@ -7073,6 +7078,11 @@ ${relevantText}
 
         function renderQuickSuggestions(char) {
             const bar = document.getElementById('quick-suggestions-bar');
+            if (bar) {
+                bar.innerHTML = '';
+                bar.classList.add('hidden');
+            }
+            return;
             if (char.vibe === 'jealous') {
                 bar.innerHTML = `
                     <button type="button" onclick="sendQuickPrompt('Hôm nay tớ đi cà phê với người bạn cũ đấy...')" class="shrink-0 px-3 py-1 rounded-full text-[11px] bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/30 transition">🔥 Thử độ ghen (-%)</button>
