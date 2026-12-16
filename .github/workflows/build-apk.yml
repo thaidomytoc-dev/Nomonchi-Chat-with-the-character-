@@ -12,6 +12,11 @@ jobs:
       - name: Tai ma nguon ve
         uses: actions/checkout@v4
 
+      - name: Cai dat Node.js phien ban 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
       - name: Gom file web vao thu muc www
         run: |
           mkdir -p www
@@ -36,4 +41,5 @@ jobs:
         with:
           name: Nomonchi-APK
           path: apk/*.apk
+
 
