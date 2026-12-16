@@ -1,0 +1,29 @@
+name: Build APK tu HTML
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Cho phép bấm nút chạy thủ công bất cứ lúc nào
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tai ma nguon ve
+        uses: actions/checkout@v4
+
+      - name: Dong goi HTML thanh APK
+        uses: darkshredder/web-to-app-action@main
+        with:
+          # Đường dẫn thư mục chứa file index.html (dùng "./" nếu để ngay thư mục gốc)
+          build-folder-path: "./"
+          # Tên ứng dụng của bạn
+          app-name: "Nomonchi"
+          # Thư mục lưu file APK sau khi tạo xong
+          output-folder-path: "apk/"
+
+      - name: Xuat file APK de tai ve
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nomonchi-APK
+          path: apk/*.apk
