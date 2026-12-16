@@ -3,7 +3,7 @@ name: Build APK tu HTML
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Cho phép bấm nút chạy thủ công bất cứ lúc nào
+  workflow_dispatch:
 
 jobs:
   build-apk:
@@ -17,6 +17,15 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Cai dat Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cai dat Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Gom file web vao thu muc www
         run: |
           mkdir -p www
@@ -26,20 +35,21 @@ jobs:
           cp -r *.json www/ 2>/dev/null || true
           cp -r assets images img icons sounds fonts www/ 2>/dev/null || true
 
-      - name: Dong goi HTML thanh APK
-        uses: darkshredder/web-to-app-action@main
-        with:
-          # Trỏ vào thư mục www vừa tự động tạo
-          build-folder-path: "www"
-          # Tên ứng dụng của bạn
-          app-name: "Nomonchi"
-          # Thư mục lưu file APK sau khi tạo xong
-          output-folder-path: "apk/"
+      - name: Khoi tao du an Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Nomonchi" "io.ionic.nomonchi" --web-dir="www"
+          npx cap add android
+
+      - name: Dong goi thanh file APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Xuat file APK de tai ve
         uses: actions/upload-artifact@v4
         with:
           name: Nomonchi-APK
-          path: apk/*.apk
-
-
+          path: android/app/build/outputs/apk/debug/*.apk
