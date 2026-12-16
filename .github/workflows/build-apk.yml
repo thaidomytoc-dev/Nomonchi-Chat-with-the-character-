@@ -25,6 +25,8 @@ jobs:
 
       - name: Cai dat Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Gom file web vao thu muc www
         run: |
@@ -61,3 +63,4 @@ jobs:
         with:
           name: Nomonchi-APK
           path: android/app/build/outputs/apk/debug/*.apk
+
