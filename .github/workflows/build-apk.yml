@@ -12,11 +12,20 @@ jobs:
       - name: Tai ma nguon ve
         uses: actions/checkout@v4
 
+      - name: Gom file web vao thu muc www
+        run: |
+          mkdir -p www
+          cp -r *.html www/ 2>/dev/null || true
+          cp -r *.css www/ 2>/dev/null || true
+          cp -r *.js www/ 2>/dev/null || true
+          cp -r *.json www/ 2>/dev/null || true
+          cp -r assets images img icons sounds fonts www/ 2>/dev/null || true
+
       - name: Dong goi HTML thanh APK
         uses: darkshredder/web-to-app-action@main
         with:
-          # Đường dẫn thư mục chứa file index.html (dùng "./" nếu để ngay thư mục gốc)
-          build-folder-path: "./"
+          # Trỏ vào thư mục www vừa tự động tạo
+          build-folder-path: "www"
           # Tên ứng dụng của bạn
           app-name: "Nomonchi"
           # Thư mục lưu file APK sau khi tạo xong
@@ -27,3 +36,4 @@ jobs:
         with:
           name: Nomonchi-APK
           path: apk/*.apk
+
