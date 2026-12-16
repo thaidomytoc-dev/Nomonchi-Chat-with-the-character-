@@ -30,7 +30,7 @@ jobs:
       - name: Cap quyen va dong goi APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --refresh-dependencies --no-configuration-cache
 
       - name: Xuat file APK de tai ve
         uses: actions/upload-artifact@v4
