@@ -1,0 +1,6 @@
+{
+  "name": "Nomonchi",
+  "description": "Trò chuyện cùng Tri kỷ AI với hệ thống cấp độ cảm xúc hai chiều sống động.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

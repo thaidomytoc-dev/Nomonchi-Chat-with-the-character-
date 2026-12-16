@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Nomonchi</string>
+    <string name="loading_title">Đang khởi động Nomonchi...</string>
+    <string name="offline_title">Không có kết nối mạng</string>
+    <string name="offline_message">Vui lòng kiểm tra kết nối Internet để tải giao diện và trò chuyện cùng Tri kỷ AI.</string>
+    <string name="retry_button">Thử lại</string>
+    <string name="cd_app_logo">Biểu tượng ứng dụng Nomonchi</string>
+    <string name="cd_offline_icon">Biểu tượng mất kết nối mạng</string>
+    <string name="cd_close_popup">Đóng cửa sổ đăng nhập</string>
+    <string name="popup_auth_title">Đăng nhập</string>
+    <string name="file_chooser_title">Chọn ảnh từ thiết bị</string>
+    <string name="exit_prompt">Nhấn quay lại thêm lần nữa để thoát</string>
+</resources>
